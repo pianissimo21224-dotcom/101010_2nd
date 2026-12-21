@@ -4,6 +4,7 @@
 
 서울·부산·강원·제주의 국내 대표 관광지·문화시설·축제공연행사·음식점 정보를 한곳에서 필터·검색하고, 상세 정보 확인 및 관심 후보지 찜하기를 지원하는 React + Vite 프론트엔드 웹 애플리케이션입니다.
 
+- **배포 주소 (Cloudflare Workers):** https://101010-2nd.pianissimo21224.workers.dev
 - **제품 기획서(PRD):** [PRD.md](./PRD.md)
 - **디자인 스킬:** [.agents/skills/frontend-design/SKILL.md](./.agents/skills/frontend-design/SKILL.md)
 
