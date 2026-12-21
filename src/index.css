@@ -1,21 +1,21 @@
 :root {
-  --bg-page: #f8f6f2;
+  --bg-page: #f6f7f5;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1efe9;
+  --bg-subtle: #f1f3f0;
   --text-primary: #18181b;
   --text-secondary: #52525b;
   --text-muted: #71717a;
-  --border-color: #e4e2dc;
-  --brand-primary: #0f766e;
-  --brand-primary-dark: #115e59;
+  --border-color: #e4e6e1;
+  --brand-primary: #059669;
+  --brand-primary-dark: #047857;
   --brand-soft: #ecfdf5;
   --brand-border: #a7f3d0;
   --heart-color: #e11d48;
   --heart-soft: #fff1f2;
-  --shadow-card: 0 8px 24px -8px rgba(24, 24, 27, 0.08),
-    0 2px 6px -2px rgba(24, 24, 27, 0.04);
-  --shadow-card-hover: 0 18px 34px -10px rgba(15, 118, 110, 0.14),
-    0 4px 12px -2px rgba(24, 24, 27, 0.06);
+  --shadow-card: 0 4px 16px -6px rgba(24, 24, 27, 0.06),
+    0 1px 3px rgba(24, 24, 27, 0.04);
+  --shadow-card-hover: 0 14px 28px -10px rgba(5, 150, 105, 0.16),
+    0 4px 10px -4px rgba(24, 24, 27, 0.06);
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-pill: 9999px;
@@ -35,6 +35,7 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.55;
+  word-break: keep-all;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -42,6 +43,15 @@ body {
 button,
 input {
   font-family: inherit;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--bg-subtle);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--text-primary);
 }
 
 #root {

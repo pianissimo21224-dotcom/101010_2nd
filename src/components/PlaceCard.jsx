@@ -1,36 +1,39 @@
 import { PlaceImage } from './PlaceImage'
 
-export function PlaceCard({ place, isFavorite, onToggleFavorite, onSelectPlace }) {
+export function PlaceCard({ tour, isFavorite, onToggleFavorite, onSelectTour }) {
   const handleCardKeyDown = (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      onSelectPlace(place)
+      onSelectTour(tour)
     }
   }
 
   const handleFavoriteClick = (event) => {
     event.stopPropagation()
-    onToggleFavorite(place.id)
+    onToggleFavorite(tour.contentid)
   }
+
+  const hasTel = tour.tel.length > 0
 
   return (
     <article
       className="place-card"
-      onClick={() => onSelectPlace(place)}
+      onClick={() => onSelectTour(tour)}
       onKeyDown={handleCardKeyDown}
       tabIndex={0}
       role="button"
-      aria-label={`${place.name} 상세 혜택 보기`}
+      aria-label={`${tour.title} 상세 정보 보기`}
     >
       <div className="card-media">
         <PlaceImage
-          imageUrl={place.imageUrl}
-          name={place.name}
-          category={place.category}
+          imageUrl={tour.firstimage}
+          title={tour.title}
+          contenttypeid={tour.contenttypeid}
+          contentTypeName={tour.contentTypeName}
         />
         <div className="card-top-badges">
-          <span className="badge-region">{place.region}</span>
-          <span className="badge-category">{place.category}</span>
+          <span className="badge-region">{tour.areaName}</span>
+          <span className="badge-category">{tour.contentTypeName}</span>
         </div>
         <button
           type="button"
@@ -38,7 +41,7 @@ export function PlaceCard({ place, isFavorite, onToggleFavorite, onSelectPlace }
           onClick={handleFavoriteClick}
           aria-pressed={isFavorite}
           aria-label={
-            isFavorite ? `${place.name} 관심 여행지 해제` : `${place.name} 관심 여행지 찜하기`
+            isFavorite ? `${tour.title} 관심 여행지 해제` : `${tour.title} 관심 여행지 찜하기`
           }
         >
           <span aria-hidden="true">{isFavorite ? '♥' : '♡'}</span>
@@ -46,27 +49,35 @@ export function PlaceCard({ place, isFavorite, onToggleFavorite, onSelectPlace }
       </div>
 
       <div className="card-body">
-        <div className="support-badge" title={place.supportBadge}>
-          <span className="support-icon" aria-hidden="true">
-            🎁
+        <div className="support-badge">
+          <span aria-hidden="true">🏛️</span>
+          <span>
+            한국관광공사 TourAPI · #{tour.contentid}
           </span>
-          <span>{place.supportBadge}</span>
         </div>
 
-        <h3 className="card-title">{place.name}</h3>
-        <p className="card-summary">{place.summary}</p>
+        <h3 className="card-title">{tour.title}</h3>
+        <p className="card-summary">{tour.overview}</p>
 
-        <div className="card-tags" aria-label="관련 키워드">
-          {place.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="tag-chip">
-              #{tag}
-            </span>
-          ))}
+        <div className="card-meta-stack">
+          <p className="card-meta-line" title={tour.addr1}>
+            <span aria-hidden="true">📍</span>
+            <span>{tour.addr1 || '주소 정보 없음'}</span>
+          </p>
+          <p
+            className={`card-meta-line ${hasTel ? '' : 'is-empty-meta'}`}
+            data-testid={hasTel ? 'card-tel' : 'card-tel-empty'}
+          >
+            <span aria-hidden="true">📞</span>
+            <span>{hasTel ? tour.tel : '전화번호 정보 없음'}</span>
+          </p>
         </div>
 
         <div className="card-footer">
-          <span className="card-org">{place.supportOrg}</span>
-          <span className="card-more">혜택·상세 보기 →</span>
+          <span className="card-org">
+            지역코드 {tour.areacode} · 유형 {tour.contenttypeid}
+          </span>
+          <span className="card-more">상세 정보 보기 →</span>
         </div>
       </div>
     </article>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { PlaceImage } from './PlaceImage'
 
-export function PlaceModal({ place, isFavorite, onToggleFavorite, onClose }) {
+export function PlaceModal({ tour, isFavorite, onToggleFavorite, onClose }) {
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -19,12 +19,11 @@ export function PlaceModal({ place, isFavorite, onToggleFavorite, onClose }) {
     }
   }, [onClose])
 
+  const hasTel = tour.tel.length > 0
+  const hasCoords = tour.mapx.length > 0 && tour.mapy.length > 0
+
   return (
-    <div
-      className="modal-backdrop"
-      onClick={onClose}
-      role="presentation"
-    >
+    <div className="modal-backdrop" onClick={onClose} role="presentation">
       <div
         className="modal-dialog"
         role="dialog"
@@ -43,63 +42,86 @@ export function PlaceModal({ place, isFavorite, onToggleFavorite, onClose }) {
 
         <div className="modal-media">
           <PlaceImage
-            imageUrl={place.imageUrl}
-            name={place.name}
-            category={place.category}
+            imageUrl={tour.firstimage}
+            title={tour.title}
+            contenttypeid={tour.contenttypeid}
+            contentTypeName={tour.contentTypeName}
             className="modal-image"
           />
           <div className="card-top-badges">
-            <span className="badge-region">{place.region}</span>
-            <span className="badge-category">{place.category}</span>
+            <span className="badge-region">{tour.areaName}</span>
+            <span className="badge-category">{tour.contentTypeName}</span>
           </div>
         </div>
 
         <div className="modal-content">
           <h2 id="modal-place-title" className="modal-title">
-            {place.name}
+            {tour.title}
           </h2>
-          <p className="modal-summary">{place.summary}</p>
+          <p className="modal-summary">{tour.overview}</p>
 
-          <section className="modal-support-box" aria-label="정부 및 지자체 여행 지원 혜택">
+          <section className="modal-support-ticket" aria-label="한국관광공사 공공데이터 표준 정보">
             <div className="support-box-header">
-              <span className="support-pill">정부·지자체 여행 지원 혜택</span>
-              <span className="support-org">{place.supportOrg}</span>
+              <span className="support-pill">TourAPI KorService2 표준 정보</span>
+              <span className="support-org">콘텐츠 ID #{tour.contentid}</span>
             </div>
-            <p className="support-highlight">🎁 {place.supportBadge}</p>
-            <p className="support-detail">{place.supportDetail}</p>
+
+            <div className="ticket-meta-grid">
+              <div className="ticket-meta-item">
+                <span className="ticket-meta-label">지역 (areacode)</span>
+                <span className="ticket-meta-value">
+                  {tour.areaName} ({tour.areacode})
+                </span>
+              </div>
+              <div className="ticket-meta-item">
+                <span className="ticket-meta-label">분류 (contenttypeid)</span>
+                <span className="ticket-meta-value">
+                  {tour.contentTypeName} ({tour.contenttypeid})
+                </span>
+              </div>
+            </div>
+
             <div className="support-howto">
-              <strong>이용 방법:</strong> {place.supportHowTo}
+              <strong>공공데이터 연동 안내:</strong> 현재 화면은 한국관광공사 TourAPI 표준 구조의
+              가상 데이터(<code>mockTours.json</code>)로 동작 중이며, 실제 API 키 연결 시 최신
+              사진·행사 정보가 자동 반영됩니다.
             </div>
           </section>
 
-          <section className="modal-info-list" aria-label="나들이 이용 정보">
+          <section className="modal-info-list" aria-label="이용 및 위치 정보">
             <div className="info-row">
-              <span className="info-label">📍 위치 안내</span>
-              <span className="info-value">{place.address}</span>
+              <span className="info-label">📍 주소</span>
+              <span className="info-value">{tour.addr1 || '주소 정보 없음'}</span>
             </div>
             <div className="info-row">
-              <span className="info-label">🕒 운영 시간</span>
-              <span className="info-value">{place.hours}</span>
-            </div>
-            <div className="info-row">
-              <span className="info-label">💑 커플·친구 팁</span>
-              <span className="info-value">{place.coupleTip}</span>
-            </div>
-          </section>
-
-          <div className="card-tags modal-tags">
-            {place.tags.map((tag) => (
-              <span key={tag} className="tag-chip">
-                #{tag}
+              <span className="info-label">📞 전화번호</span>
+              <span className="info-value">
+                {hasTel ? (
+                  <a href={`tel:${tour.tel}`} className="tel-link">
+                    {tour.tel}
+                  </a>
+                ) : (
+                  <span className="empty-field-badge" data-testid="modal-tel-empty">
+                    전화번호 정보 없음
+                  </span>
+                )}
               </span>
-            ))}
-          </div>
+            </div>
+            <div className="info-row">
+              <span className="info-label">🗺️ 위치 좌표</span>
+              <span className="info-value">
+                {hasCoords
+                  ? `위도 ${tour.mapy} · 경도 ${tour.mapx} (외부 지도 SDK 연동 예정)`
+                  : '좌표 정보 없음'}
+              </span>
+            </div>
+          </section>
 
           <div className="modal-actions">
             <button
               type="button"
               className={`modal-favorite-btn ${isFavorite ? 'is-active' : ''}`}
-              onClick={() => onToggleFavorite(place.id)}
+              onClick={() => onToggleFavorite(tour.contentid)}
               aria-pressed={isFavorite}
             >
               {isFavorite ? '♥ 찜한 여행지 (해제)' : '♡ 관심 여행지 찜하기'}
