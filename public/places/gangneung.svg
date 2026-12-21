@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="65%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="270" fill="url(#sky)"/>
+  <circle cx="650" cy="90" r="38" fill="#fef9c3"/>
+  <rect y="265" width="800" height="145" fill="url(#ocean)"/>
+  <path d="M0 395 Q260 370 540 400 T800 388 L800 500 L0 500 Z" fill="#f5e6ca"/>
+  <path d="M0 392 Q255 367 535 397 T800 385" fill="none" stroke="#ffffff" stroke-width="7" opacity="0.85"/>
+  <rect x="520" y="340" width="96" height="72" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
+  <path d="M616 356 Q644 356 644 376 Q644 394 616 394" fill="none" stroke="#d97706" stroke-width="6"/>
+  <ellipse cx="568" cy="342" rx="44" ry="9" fill="#78350f"/>
+  <path d="M552 318 Q544 300 556 286" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M582 315 Q574 297 586 283" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+</svg>

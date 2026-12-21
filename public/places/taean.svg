@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f26a5b"/>
+      <stop offset="48%" stop-color="#ff9e68"/>
+      <stop offset="100%" stop-color="#ffe09c"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c95b63"/>
+      <stop offset="100%" stop-color="#433659"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#sunset)"/>
+  <circle cx="400" cy="270" r="64" fill="#fff0b8"/>
+  <rect y="315" width="800" height="185" fill="url(#sea)"/>
+  <ellipse cx="400" cy="340" rx="80" ry="10" fill="#ffe3a3" opacity="0.65"/>
+  <ellipse cx="400" cy="375" rx="56" ry="8" fill="#ffd28a" opacity="0.5"/>
+  <ellipse cx="400" cy="415" rx="36" ry="6" fill="#ffbe76" opacity="0.4"/>
+  <path d="M235 345 L258 238 L292 252 L312 345 Z" fill="#2d233b"/>
+  <path d="M495 348 L525 215 L566 238 L592 348 Z" fill="#261d33"/>
+  <circle cx="268" cy="228" r="14" fill="#2d4039"/>
+  <circle cx="536" cy="204" r="18" fill="#2d4039"/>
+</svg>

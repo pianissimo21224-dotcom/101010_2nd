@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9a76"/>
+      <stop offset="50%" stop-color="#ffd19a"/>
+      <stop offset="100%" stop-color="#fff1cf"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a8fb7"/>
+      <stop offset="100%" stop-color="#1f5f8b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="410" cy="145" r="46" fill="#fff6d6" opacity="0.9"/>
+  <path d="M0 285 Q160 190 330 265 T690 230 L800 250 L800 500 L0 500 Z" fill="#6f7a99" opacity="0.55"/>
+  <path d="M0 325 Q210 235 420 315 T800 280 L800 500 L0 500 Z" fill="#3f536e"/>
+  <path d="M0 385 Q260 335 530 390 T800 375 L800 500 L0 500 Z" fill="url(#river)"/>
+  <path d="M310 430 Q350 375 390 430 Z" fill="#2a394d"/>
+  <path d="M385 438 Q435 355 485 438 Z" fill="#223042"/>
+  <path d="M475 432 Q510 385 545 432 Z" fill="#2a394d"/>
+  <ellipse cx="145" cy="245" rx="70" ry="18" fill="none" stroke="#f7f7ff" stroke-width="5"/>
+  <line x1="115" y1="260" x2="115" y2="335" stroke="#d9e2ec" stroke-width="6"/>
+  <line x1="155" y1="262" x2="155" y2="345" stroke="#d9e2ec" stroke-width="6"/>
+  <path d="M565 130 Q595 110 625 130" fill="none" stroke="#e85d5d" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="595" cy="148" r="4" fill="#3f536e"/>
+</svg>

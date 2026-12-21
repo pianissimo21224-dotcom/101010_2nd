@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <rect y="285" width="800" height="215" fill="#0369a1"/>
+  <path d="M0 155 L340 225 L430 500 L0 500 Z" fill="#475569"/>
+  <g>
+    <rect x="40" y="135" width="76" height="58" fill="#ffffff"/>
+    <rect x="40" y="125" width="76" height="12" fill="#0284c7"/>
+    <rect x="130" y="160" width="72" height="55" fill="#f8fafc"/>
+    <rect x="130" y="150" width="72" height="12" fill="#38bdf8"/>
+    <rect x="218" y="185" width="68" height="54" fill="#ffffff"/>
+    <rect x="218" y="175" width="68" height="12" fill="#0ea5e9"/>
+    <rect x="75" y="205" width="82" height="58" fill="#fff7ed"/>
+    <rect x="75" y="195" width="82" height="12" fill="#fb7185"/>
+  </g>
+  <path d="M0 278 L365 340" stroke="#e2e8f0" stroke-width="6"/>
+  <path d="M540 355 L635 355 L620 375 L555 375 Z" fill="#f8fafc"/>
+  <rect x="575" y="338" width="26" height="17" fill="#e2e8f0"/>
+</svg>

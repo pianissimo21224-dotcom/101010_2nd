@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d162c"/>
+      <stop offset="58%" stop-color="#1d2d50"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#152744"/>
+      <stop offset="100%" stop-color="#0a1324"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#night)"/>
+  <circle cx="170" cy="105" r="28" fill="#ffe9a8"/>
+  <path d="M0 305 Q220 265 440 295 T800 280 L800 330 L0 330 Z" fill="#17233b"/>
+  <rect y="325" width="800" height="175" fill="url(#pond)"/>
+  <path d="M250 245 Q400 202 550 245 L575 260 L225 260 Z" fill="#3e3547"/>
+  <rect x="275" y="260" width="250" height="65" fill="#7c4b32"/>
+  <g fill="#ffcc66">
+    <rect x="300" y="274" width="32" height="36" rx="2"/>
+    <rect x="354" y="274" width="32" height="36" rx="2"/>
+    <rect x="414" y="274" width="32" height="36" rx="2"/>
+    <rect x="468" y="274" width="32" height="36" rx="2"/>
+  </g>
+  <g opacity="0.45" fill="#ffcc66">
+    <rect x="300" y="342" width="32" height="52" rx="4"/>
+    <rect x="354" y="342" width="32" height="62" rx="4"/>
+    <rect x="414" y="342" width="32" height="62" rx="4"/>
+    <rect x="468" y="342" width="32" height="52" rx="4"/>
+    <ellipse cx="400" cy="415" rx="145" ry="10"/>
+  </g>
+  <ellipse cx="170" cy="395" rx="35" ry="7" fill="#ffe9a8" opacity="0.3"/>
+</svg>

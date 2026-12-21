@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#62b6ff"/>
+      <stop offset="65%" stop-color="#bfe6ff"/>
+      <stop offset="100%" stop-color="#eaf7ff"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ecb63"/>
+      <stop offset="100%" stop-color="#3f9b4c"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8be074"/>
+      <stop offset="100%" stop-color="#4fb257"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.88">
+    <ellipse cx="190" cy="115" rx="62" ry="26"/>
+    <ellipse cx="230" cy="108" rx="45" ry="30"/>
+    <ellipse cx="570" cy="95" rx="70" ry="25"/>
+    <ellipse cx="615" cy="88" rx="48" ry="28"/>
+  </g>
+  <path d="M0 280 Q210 190 450 255 T800 225 L800 500 L0 500 Z" fill="#84b89f" opacity="0.55"/>
+  <path d="M0 320 Q230 215 510 295 T800 275 L800 500 L0 500 Z" fill="url(#hill1)"/>
+  <path d="M0 375 Q300 280 800 365 L800 500 L0 500 Z" fill="url(#hill2)"/>
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <line x1="620" y1="150" x2="620" y2="275"/>
+    <line x1="620" y1="155" x2="585" y2="132"/>
+    <line x1="620" y1="155" x2="658" y2="136"/>
+    <line x1="620" y1="155" x2="620" y2="195"/>
+  </g>
+  <polygon points="340,268 380,238 420,268" fill="#c85a3b"/>
+  <rect x="350" y="268" width="60" height="36" fill="#f5ead8"/>
+  <rect x="373" y="280" width="14" height="24" fill="#8d5b4c"/>
+  <g fill="#fffdf7">
+    <ellipse cx="220" cy="375" rx="20" ry="13"/><circle cx="236" cy="370" r="8"/>
+    <ellipse cx="275" cy="392" rx="18" ry="12"/><circle cx="290" cy="388" r="7"/>
+    <ellipse cx="505" cy="385" rx="21" ry="13"/><circle cx="490" cy="380" r="8"/>
+  </g>
+</svg>
